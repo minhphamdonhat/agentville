@@ -1,6 +1,6 @@
 ---
 title: For technical users
-description: Agentville in Claude Code, the agentville command-line installer and the release channels.
+description: Agentville in Claude Code, the agentville command-line installer and the install source.
 ---
 
 # For technical users
@@ -9,6 +9,6 @@ These pages are for people who use Claude Code or a terminal. If you use Claude 
 
 - [Claude Code](./claude-code.md): install the plugin, and how to make `pod-lead` the main agent.
 - [Command-line installer](./command-line.md): install with `uvx agentville` or the install scripts.
-- [Channels](./channels.md): Stable, Beta and Development, and how to switch.
+- [Install source](./channels.md): the one plugin, installed from `main`.
 
 The full reference, including the skill and agent tables, is in the [README on GitHub](https://github.com/minhphamdonhat/Agentville#readme).

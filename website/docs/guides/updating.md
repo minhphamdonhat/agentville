@@ -20,10 +20,6 @@ Use the **Disable plugin** toggle to turn Agentville off for a while. While it i
 
 Use **Remove** to take Agentville away completely, then delete the two lines from your Instructions.
 
-## Switch between Stable and beta
-
-Only one version can be on at a time, because they clash. Remove the one you have, then add the other from the **Discover** tab.
-
 ---
 
 Last checked: 25 October 2026

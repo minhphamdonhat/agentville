@@ -13,11 +13,13 @@ from agentville.cli.targets.base import EXIT_FAILED, EXIT_OK, InstallOptions
 
 MARKETPLACE_NAME = "minhphamdo"
 MARKETPLACE_REPO = "minhphamdonhat/Agentville"
-PLUGIN_IDS = {
-    "stable": f"agentville@{MARKETPLACE_NAME}",
-    "beta": f"agentville-beta@{MARKETPLACE_NAME}",
-    "dev": f"agentville-dev@{MARKETPLACE_NAME}",
-}
+PLUGIN_ID = f"agentville@{MARKETPLACE_NAME}"
+# Listings removed with the beta and release branches. Still recognised so an
+# install can warn when an old copy remains enabled.
+LEGACY_PLUGIN_IDS = (
+    f"agentville-beta@{MARKETPLACE_NAME}",
+    f"agentville-dev@{MARKETPLACE_NAME}",
+)
 # The two steering lines README.md gives for running Agentville under any agent.
 STEERING_LINES = (
     "- Load `Skill(agentville:root-agent)` and follow it in every reply.",
@@ -26,7 +28,9 @@ STEERING_LINES = (
 
 
 def plugin_id(channel: str) -> str:
-    return PLUGIN_IDS[channel]
+    if channel != "stable":
+        raise KeyError(channel)
+    return PLUGIN_ID
 
 
 def settings_path(options: InstallOptions) -> Path:
@@ -63,16 +67,16 @@ def _display(command: list[str]) -> str:
     return shlex.join([Path(command[0]).name, *command[1:]])
 
 
-def _warn_other_channels(path: Path, current: dict[str, object], channel: str, console: Console) -> None:
-    """Warn when settings already enable another Agentville channel."""
+def _warn_legacy_plugins(path: Path, current: dict[str, object], console: Console) -> None:
+    """Warn when settings still enable a removed Agentville listing."""
     enabled = current.get("enabledPlugins")
     if not isinstance(enabled, dict):
         return
-    others = [pid for pid in PLUGIN_IDS.values() if pid != plugin_id(channel) and enabled.get(pid)]
+    others = [pid for pid in LEGACY_PLUGIN_IDS if enabled.get(pid)]
     if others:
         console.warn(
-            f"{', '.join(others)} is also enabled in {path}; install one channel at a time, "
-            "because all channels load the same names."
+            f"{', '.join(others)} is also enabled in {path}; uninstall it, "
+            "because it loads the same names as agentville."
         )
 
 
@@ -95,7 +99,7 @@ class ClaudeCodeTarget:
     def _install_with_cli(self, claude: str, options: InstallOptions, console: Console, cwd: Path | None) -> int:
         where = f" (in {cwd})" if cwd else ""
         try:
-            _warn_other_channels(settings_path(options), read_json_object(settings_path(options)), options.channel, console)
+            _warn_legacy_plugins(settings_path(options), read_json_object(settings_path(options)), console)
         except (FileEditError, OSError):
             pass  # The claude CLI reports a broken settings file itself; the warning is only a hint.
         for command in cli_commands(claude, options):
@@ -129,7 +133,7 @@ class ClaudeCodeTarget:
         except FileEditError as exc:
             console.error(str(exc))
             return EXIT_FAILED
-        _warn_other_channels(path, current, options.channel, console)
+        _warn_legacy_plugins(path, current, console)
         if changed:
             console.action(f"update {path}: set {', '.join(changed)}")
         else:

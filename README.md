@@ -19,24 +19,22 @@ Nothing else is required. `rg`, `jq` and `gh` are optional: where an agent could
 
 ## Install
 
-In Claude Code, add the marketplace once, then install one channel:
+In Claude Code, add the marketplace once, then install the plugin. It tracks the `main` branch.
 
 ```text
 /plugin marketplace add minhphamdonhat/Agentville
 /plugin install agentville@minhphamdo
 ```
 
-| Channel | Install id | Branch |
+| Plugin | Install id | Branch |
 | --- | --- | --- |
-| Release | `agentville@minhphamdo` | `release` |
-| Beta | `agentville-beta@minhphamdo` | `beta` |
-| Development | `agentville-dev@minhphamdo` | `main` |
+| Agentville | `agentville@minhphamdo` | `main` |
 
-Install one channel at a time: all three load the same names under `agentville:`, so two would clash. To switch, uninstall the one you have and install the other, for example `/plugin uninstall agentville@minhphamdo` then `/plugin install agentville-beta@minhphamdo`.
+If you still have `agentville-beta` or `agentville-dev` installed, uninstall it first. Those listings have been removed, and a second copy loads the same names under `agentville:`.
 
-In Chat, open Customize, then Plugins, choose Add marketplace, enter `minhphamdonhat/Agentville` and install one channel.
+In Chat, open Customize, then Plugins, choose Add marketplace, enter `minhphamdonhat/Agentville` and install Agentville.
 
-From a terminal, the `agentville` command does the Claude Code install for you: it adds the marketplace, installs one channel and adds the two steering lines shown under [Three ways to run it](#three-ways-to-run-it) to `CLAUDE.md`. It needs [uv](https://docs.astral.sh/uv/) 0.13 or later and Python 3.15; uv downloads that Python when you do not have it. There are two ways to run it, and both take the same options.
+From a terminal, the `agentville` command does the Claude Code install for you: it adds the marketplace, installs the plugin and adds the two steering lines shown under [Three ways to run it](#three-ways-to-run-it) to `CLAUDE.md`. It needs [uv](https://docs.astral.sh/uv/) 0.13 or later and Python 3.15; uv downloads that Python when you do not have it. There are two ways to run it, and both take the same options.
 
 ### Install with uvx
 
@@ -45,7 +43,6 @@ From a terminal, the `agentville` command does the Claude Code install for you: 
 ```bash
 uvx agentville install
 uvx agentville install --scope project
-uvx agentville install --channel beta
 ```
 
 If your uv is older than 0.13, upgrade it to 0.13 or later (`uv self update`). Failing that, add `--python 3.15` after `uvx` to pick the Python by hand.
@@ -93,7 +90,7 @@ Set `AGENTVILLE_NO_MODIFY_PATH=1` to leave `PATH` alone, and `AGENTVILLE_YES=1` 
 | Option | Values | Default |
 | --- | --- | --- |
 | `--scope` | `user` (your home folder) or `project` (the current folder, or `--project-dir PATH`) | `user` |
-| `--channel` | `stable`, `beta` or `dev`, the channels in the table above | `stable` |
+| `--channel` | `stable`, which installs `agentville` from `main` | `stable` |
 | `--target` | `claude-code` | `claude-code` |
 | `--dry-run` | Prints the actions and changes nothing | Off |
 
@@ -139,7 +136,7 @@ Chat now shares Cowork's Agent tool and file writing in some accounts, so `dispa
 
 ### Updates
 
-In Claude Code, auto-update is off by default for third-party marketplaces. Run `claude plugin marketplace update minhphamdo` to refresh the listings, which leaves installed plugins as they are. Then run `claude plugin update agentville@minhphamdo` (or the channel you installed, such as `agentville-beta@minhphamdo`), or choose Update now in the Installed tab. A running session keeps the old version until you restart it or run `/reload-plugins`. In Chat, turn on Sync automatically for a github.com marketplace, or use Check for updates.
+In Claude Code, auto-update is off by default for third-party marketplaces. Run `claude plugin marketplace update minhphamdo` to refresh the listings, which leaves installed plugins as they are. Then run `claude plugin update agentville@minhphamdo`, or choose Update now in the Installed tab. A running session keeps the old version until you restart it or run `/reload-plugins`. In Chat, turn on Sync automatically for a github.com marketplace, or use Check for updates.
 
 ## Skills
 

@@ -10,7 +10,7 @@ import pytest
 from agentville import __version__
 from agentville.cli.app import main
 from agentville.cli.targets import TARGETS
-from agentville.cli.targets.claude_code import PLUGIN_IDS, STEERING_LINES
+from agentville.cli.targets.claude_code import PLUGIN_ID, STEERING_LINES
 
 CLAUDE = "/opt/bin/claude"
 
@@ -49,9 +49,10 @@ def test_no_command_prints_help_and_exits_2(capsys: pytest.CaptureFixture[str]) 
     assert "install" in capsys.readouterr().out
 
 
-def test_unknown_channel_is_usage_error() -> None:
+@pytest.mark.parametrize("channel", ["nightly", "beta", "dev"])
+def test_removed_channel_is_usage_error(channel: str) -> None:
     with pytest.raises(SystemExit) as exc:
-        main(["install", "--channel", "nightly"])
+        main(["install", "--channel", channel])
     assert exc.value.code == 2
 
 
@@ -63,13 +64,12 @@ def test_missing_project_dir_exits_2(home: Path, tmp_path: Path) -> None:
     assert main(["install", "--scope", "project", "--project-dir", str(tmp_path / "absent")]) == 2
 
 
-@pytest.mark.parametrize("channel", ["stable", "beta", "dev"])
-def test_cli_path_user_scope_commands(home: Path, with_claude: FakeRun, channel: str) -> None:
-    assert main(["install", "--channel", channel]) == 0
+def test_cli_path_user_scope_commands(home: Path, with_claude: FakeRun) -> None:
+    assert main(["install", "--channel", "stable"]) == 0
     commands = [call["command"] for call in with_claude.calls]
     assert commands == [
         [CLAUDE, "plugin", "marketplace", "add", "minhphamdonhat/Agentville", "--scope", "user"],
-        [CLAUDE, "plugin", "install", PLUGIN_IDS[channel], "--scope", "user"],
+        [CLAUDE, "plugin", "install", PLUGIN_ID, "--scope", "user"],
     ]
     assert all(call["cwd"] is None for call in with_claude.calls)
     claude_md = home / ".claude" / "CLAUDE.md"
@@ -105,10 +105,10 @@ def test_fallback_user_scope_writes_settings(home: Path, no_claude: None) -> Non
     settings = home / ".claude" / "settings.json"
     settings.parent.mkdir()
     settings.write_text(json.dumps({"model": "opus"}), encoding="utf-8")
-    assert main(["install", "--channel", "beta"]) == 0
+    assert main(["install", "--channel", "stable"]) == 0
     data = json.loads(settings.read_text(encoding="utf-8"))
     assert data["model"] == "opus"
-    assert data["enabledPlugins"] == {"agentville-beta@minhphamdo": True}
+    assert data["enabledPlugins"] == {"agentville@minhphamdo": True}
     assert data["extraKnownMarketplaces"] == {
         "minhphamdo": {"source": {"source": "github", "repo": "minhphamdonhat/Agentville"}}
     }
@@ -162,9 +162,9 @@ def test_cli_path_warns_when_other_channel_enabled(
 ) -> None:
     settings = home / ".claude" / "settings.json"
     settings.parent.mkdir()
-    settings.write_text(json.dumps({"enabledPlugins": {"agentville@minhphamdo": True}}), encoding="utf-8")
-    assert main(["install", "--channel", "beta"]) == 0
-    assert "agentville@minhphamdo is also enabled" in capsys.readouterr().err
+    settings.write_text(json.dumps({"enabledPlugins": {"agentville-beta@minhphamdo": True}}), encoding="utf-8")
+    assert main(["install"]) == 0
+    assert "agentville-beta@minhphamdo is also enabled" in capsys.readouterr().err
 
 
 def test_cli_path_ignores_invalid_settings_for_warning(home: Path, with_claude: FakeRun) -> None:

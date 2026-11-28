@@ -48,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--channel",
         choices=CHANNELS,
         default="stable",
-        help="stable: release branch; beta: beta branch; dev: main branch (default: stable)",
+        help="stable installs agentville from the main branch (default: stable)",
     )
     install.add_argument(
         "--project-dir",
@@ -79,7 +79,7 @@ def run_install(args: argparse.Namespace, console: Console) -> int:
     target = get_target(args.target)
     place = project_dir if args.scope == "project" else options.home
     console.info(
-        f"Installing Agentville ({args.channel} channel) into {target.name}, {args.scope} scope at {place}"
+        f"Installing Agentville from main into {target.name}, {args.scope} scope at {place}"
         + (" [dry run: nothing is changed]" if args.dry_run else "")
     )
     code = target.install(options, console)

@@ -2,7 +2,7 @@
 name: docs-site
 description: 'Maintainer standard for the Agentville documentation site, the Docusaurus project in website/: where pages live and how the sidebar lists them, the plain-language Chat and Cowork path versus the technical pages, the theme and Excalidraw diagrams, how a page is written (frontmatter, admonitions, screenshot placeholders, the Last checked footer with sources, Instructions copied byte for byte from README.md, British English), how the site is built and checked (npm ci, npm run build with broken links failing, npm audit, the security scan), and how it is deployed and refreshed (the docs workflow, agentville-docs--vX.Y.Z tags, the Pages source and the github-pages environment). Use when adding, editing, moving or reviewing a page under website/, when changing sidebars.ts, docusaurus.config.ts, package.json, the theme or home page there, when fixing a failed docs build or audit finding, or when preparing or checking a docs deploy or re-checking install steps against the Claude help pages.'
 metadata:
-  version: 1.5.3
+  version: 1.5.4
 ---
 
 # docs-site
@@ -39,11 +39,11 @@ The Chat and Cowork pages are written for a reader who has never used a terminal
 | Reader | Pages | Write |
 |---|---|---|
 | Claude Chat or Cowork user | Top level and `guides/` | Menu names in bold, such as **Customize**, then **Plugins**; one action per numbered step; no shell, no file paths, no agent names |
-| Claude Code or terminal user | `technical/` | Commands in fenced `bash` or `powershell` blocks, slash commands, paths and release channels |
+| Claude Code or terminal user | `technical/` | Commands in fenced `bash` or `powershell` blocks, slash commands, paths and the install source |
 
 - Explain a term the first time a Chat or Cowork page uses it, or leave it out; send the reader to `technical/` for anything that needs a terminal.
 - Open each technical page with who it is for and link the Chat and Cowork reader back to `get-started.md`, as `technical/index.md` does.
-- Name the three marketplace entries as a reader sees them: `agentville` (Stable), `agentville-beta` and `agentville-dev`, and say that only one should be added.
+- Name the one marketplace entry as a reader sees it: `agentville`, installed from `main`.
 
 Correct: "In the left sidebar, click **Customize**, then open the **Plugins** tab."
 

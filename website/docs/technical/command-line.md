@@ -5,7 +5,7 @@ description: Install Agentville into Claude Code from a terminal with uvx or the
 
 # Command-line installer
 
-The `agentville` command does the Claude Code install for you: it adds the marketplace, installs one channel and adds the two steering lines to `CLAUDE.md`. It needs [uv](https://docs.astral.sh/uv/) 0.13 or later and Python 3.15; uv downloads that Python when you do not have it.
+The `agentville` command does the Claude Code install for you: it adds the marketplace, installs the plugin from `main` and adds the two steering lines to `CLAUDE.md`. It needs [uv](https://docs.astral.sh/uv/) 0.13 or later and Python 3.15; uv downloads that Python when you do not have it.
 
 ## Run it with uvx
 
@@ -14,7 +14,6 @@ The `agentville` command does the Claude Code install for you: it adds the marke
 ```bash
 uvx agentville install
 uvx agentville install --scope project
-uvx agentville install --channel beta
 ```
 
 If your uv is older than 0.13, run `uv self update`. Failing that, add `--python 3.15` after `uvx`.
@@ -42,7 +41,7 @@ Then open a new terminal and run `agentville install`.
 | Option | Values | Default |
 | --- | --- | --- |
 | `--scope` | `user` (your home folder) or `project` (the current folder, or `--project-dir PATH`) | `user` |
-| `--channel` | `stable`, `beta` or `dev` | `stable` |
+| `--channel` | `stable`, which installs `agentville` from `main` | `stable` |
 | `--target` | `claude-code` | `claude-code` |
 | `--dry-run` | Prints the actions and changes nothing | Off |
 

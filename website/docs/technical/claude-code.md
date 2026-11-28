@@ -7,7 +7,7 @@ description: Install Agentville in Claude Code and choose which agent runs it.
 
 ## Install
 
-In Claude Code, add the marketplace once, then install the Stable channel:
+In Claude Code, add the marketplace once, then install the plugin. It tracks the `main` branch:
 
 ```text
 /plugin marketplace add minhphamdonhat/Agentville
@@ -54,7 +54,7 @@ Agentville keeps each request's notes, plan, report and evidence under `.agentvi
 
 ## Updates
 
-Auto-update is off by default for third-party marketplaces. Run `claude plugin marketplace update minhphamdo` to refresh the listings, then `claude plugin update agentville@minhphamdo` (or the channel you installed). A running session keeps the old version until you restart it or run `/reload-plugins`.
+Auto-update is off by default for third-party marketplaces. Run `claude plugin marketplace update minhphamdo` to refresh the listings, then `claude plugin update agentville@minhphamdo`. A running session keeps the old version until you restart it or run `/reload-plugins`.
 
 ---
 

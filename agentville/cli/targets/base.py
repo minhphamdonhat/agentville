@@ -9,7 +9,7 @@ from typing import Protocol
 from agentville.cli.console import Console
 
 SCOPES = ("user", "project")
-CHANNELS = ("stable", "beta", "dev")
+CHANNELS = ("stable",)
 
 EXIT_OK = 0
 EXIT_FAILED = 1

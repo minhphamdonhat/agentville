@@ -40,7 +40,7 @@ No. It asks before any web search and names what it wants to look up. It never p
 
 ## Which version should I add?
 
-Add the Stable plugin, `agentville`. The beta and dev versions are for testing, and you should only add one of the three at a time.
+Add **Agentville**. It is the only plugin in the marketplace.
 
 ## How do I turn it off?
 

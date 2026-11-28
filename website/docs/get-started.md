@@ -26,7 +26,7 @@ Claude is merging Chat and Cowork into one experience. This is rolling out now, 
 2. Open the **Plugins** tab.
 3. Click **Add**, then **Add marketplace**, then **Add from a repository**.
 4. Enter `minhphamdonhat/Agentville` and confirm.
-5. Open the **Discover** tab, find **Agentville** (the Stable version) and click **Add**.
+5. Open the **Discover** tab, find **Agentville** and click **Add**.
 
 :::info[Screenshot coming soon: Customize → Plugins]
 :::
@@ -35,12 +35,6 @@ Claude is merging Chat and Cowork into one experience. This is rolling out now, 
 :::
 
 :::info[Screenshot coming soon: Discover → Agentville → Add]
-:::
-
-:::tip[Pick Stable]
-
-You may also see `agentville-beta` and `agentville-dev`. These are early versions for testing. Add only one of the three, because they clash with each other. Stable is the one to use.
-
 :::
 
 ## Step 2: Turn it on with your Instructions

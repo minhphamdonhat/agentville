@@ -1,23 +1,29 @@
 ---
-title: Channels
-description: The Stable, Beta and Development channels and how to switch between them.
+title: Install source
+description: Agentville installs from the main branch as one plugin.
 ---
 
-# Channels
+# Install source
 
-Agentville ships on three channels. Work moves one way only, from Development to Beta to Stable.
+Agentville is one plugin. It installs from the `main` branch.
 
-| Channel | Install id | Branch |
+| Plugin | Install id | Branch |
 | --- | --- | --- |
-| Stable (release) | `agentville@minhphamdo` | `release` |
-| Beta | `agentville-beta@minhphamdo` | `beta` |
-| Development | `agentville-dev@minhphamdo` | `main` |
-
-Install one channel at a time: all three load the same names under `agentville:`, so two would clash. To switch in Claude Code, uninstall the one you have and install the other:
+| Agentville | `agentville@minhphamdo` | `main` |
 
 ```text
-/plugin uninstall agentville@minhphamdo
-/plugin install agentville-beta@minhphamdo
+/plugin marketplace add minhphamdonhat/Agentville
+/plugin install agentville@minhphamdo
 ```
 
-In Chat and Cowork, remove the plugin in **Customize**, then **Plugins**, and add the other one from the **Discover** tab.
+If you previously added `agentville-beta` or `agentville-dev`, uninstall that plugin and install `agentville@minhphamdo`. Those listings have been removed. Two copies clash, because they load the same names under `agentville:`.
+
+In Chat and Cowork, remove the old plugin in **Customize**, then **Plugins**, and add **Agentville** from the **Discover** tab.
+
+---
+
+Last checked: 28 November 2026
+
+Sources:
+
+- [Agentville README](https://github.com/minhphamdonhat/Agentville#readme)
